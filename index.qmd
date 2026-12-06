@@ -156,4 +156,4 @@ an issue on the
 2026.01 train item.
 
 Contact: **Shain Singh** — [shain.singh@owasp.org](mailto:shain.singh@owasp.org)
-([OpenPGP](security.html): `9CB1781DC2BB28D37A0155DCAAF8226F3F4C1712`)
+([OpenPGP](security.html): PQ `4782E4E6B734FCA0D5DA7EB134089DA2AA306113C755E8290C626905BA1E153E` · RSA `9CB1781DC2BB28D37A0155DCAAF8226F3F4C1712`)
