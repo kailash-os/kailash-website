@@ -18,11 +18,11 @@ there. Tool-specific files (`CLAUDE.md`,
 Read the files at the source — the GitHub-rendered pages stay current:
 
 - [`kailash-os`](https://github.com/kailash-os/kailash-os/blob/master/AGENTS.md):
-  project map, layer model and the manifest single-home rule, TDD standard
-  with the layer map, the ADR process
+  the project map, the layer model, the manifest single-home rule, and the
+  TDD standard. The rest: the ADR process
   ([`docs/adr/`](https://github.com/kailash-os/kailash-os/tree/master/docs/adr)),
-  PR contract, labels, security rules (the distribution packages offensive
-  tooling — the safety posture is deliberate and testable).
+  the PR contract, the labels, and the security rules. The distribution
+  packages offensive tooling; the safety posture is deliberate and testable.
 - [`kailash-packages`](https://github.com/kailash-os/kailash-packages/blob/main/AGENTS.md):
   the overlay flake — pins, packaging shapes, and the manifest rules. Every
   other artefact generates from these rules.
@@ -30,10 +30,11 @@ Read the files at the source — the GitHub-rendered pages stay current:
 ## Architecture Decision Records
 
 Structural changes carry an ADR in the same PR. Most slices are
-leaf-sized: the issue's plan reference IS the design record. Write no ADR
-there. Write one only when the change **makes a new persistent
-artefact**, or **removes or changes one**: a manifest schema field whose
-semantics lock, a profile contract, a wire format, a gate script.
+leaf-sized: the issue's plan reference stands as the design record. Write
+no ADR there. Write one only when the change **makes a new persistent
+artefact**, or **removes or changes one**. The cases: a manifest schema
+field whose semantics lock, a profile contract, a wire format, a gate
+script.
 
 The structural record home is deliberately **single**:
 [`kailash-os` `docs/adr/`](https://github.com/kailash-os/kailash-os/tree/master/docs/adr) —

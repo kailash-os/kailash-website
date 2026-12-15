@@ -55,8 +55,8 @@ Every pull request runs:
 The branch ruleset `protect-default` (active) enforces the rules. The rules:
 no deletions, no non-fast-forward pushes, required signatures, and the PR
 rule. The PR needs code-owner review. Unattributed changes need extra
-approval. Merges to `main` deploy the site. The deploy rides the Pages
-workflow (`pages.yml`). The live page is [kailash.site](https://kailash.site).
+approval. Merges to `main` deploy the site. The deploy runs the `pages.yml`
+Pages workflow. The live page is [kailash.site](https://kailash.site).
 
 ## Commits and pull requests
 

@@ -7,8 +7,8 @@ subtitle: "A NixOS-based Linux distribution for AI security — one declarativel
 
 
 Kailash OS keeps the distribution contract that made Kali Linux the default
-security environment: curated tooling, category navigation, live images, and
-self-consistent surfaces. The AI systems stack is the surface Kali Linux never
+security environment. That contract covers curated tooling, category
+navigation, live images, and self-consistent surfaces. The AI systems stack is the surface Kali Linux never
 mapped. Kailash OS applies the same contract to this stack. The Nix flakes
 define everything that attacks, defends, or runs an AI system exactly once.
 
@@ -17,10 +17,10 @@ define everything that attacks, defends, or runs an AI system exactly once.
 Kailash targets four domains. Each pillar ships twice: offensive tooling in the
 ATTACK layer; build-side or defensive tooling in the DEFENCE and OPS layers:
 
-- **AppSec** — classic application security assessment (CLASSIC layer, software only)
-- **APISec** — web, API, and AI-endpoint runtime assessment
-- **MLSec** — adversarial ML: evasion, poisoning, extraction, and inference attacks (predictive AI)
-- **AISec** — LLM, agentic, and MCP security: prompt injection, tool-use attacks, supply chain
+- **AppSec** — classic application security assessment (CLASSIC layer, software only).
+- **APISec** — web, API, and AI-endpoint runtime assessment.
+- **MLSec** — adversarial ML: evasion, poisoning, extraction, and inference attacks (predictive AI).
+- **AISec** — LLM, agentic, and MCP security: prompt injection, tool-use attacks, supply chain.
 
 ## Taxonomy
 
@@ -39,10 +39,10 @@ engines — hosts no tool categories; every image inherits it. The generated
 | **DEFENCE** | D-1…D-7 | AI defensive and assurance tooling | Runtime Defence & Guardrails · Detection & Observability · Evals & Benchmarks · Provenance & Signing · Threat Modelling · Governance Mapping · Standards Verification |
 | **OPS** | O-1…O-7 | the platform the other layers attack and defend | MLOps · Compute & Serving · Vector Stores · Local LLM · SDKs & Dev Env · Docs & Authoring · Agent & MCP Operability |
 
-One manifest generates the navigation. Three views mirror the
+One manifest generates the navigation. Three views answer the
 practitioner's three questions: **layer-first** (the menu), **tactic-first**
-(the MITRE ATLAS matrix), and **standard-first** (the ASVS / AISVS / MLSVS /
-OWASP LLM Top 10 evidence views).
+(the ATLAS matrix), and **standard-first** (the OWASP evidence views). The
+evidence views run the ASVS, AISVS, MLSVS, and OWASP LLM Top-10 sets.
 
 ## Architecture
 
@@ -80,8 +80,9 @@ harness.
 
 ## Verification standards
 
-Assurance work binds to the OWASP stack: ASVS 5.0, AISVS 1.0, MLSVS / ML Top
-10, and both epochs of the OWASP LLM Top 10 (2026 and v2-2025). Each standard
+Assurance work binds to the OWASP stack. The stack: ASVS 5.0, AISVS 1.0,
+MLSVS / ML Top 10, and the OWASP LLM Top 10. The LLM Top 10 carries both
+epochs (2026 and v2-2025). Each standard
 chapter points to the tools and data packs that test it. `kailash verifier`
 records the chapter-by-chapter evidence matrix
 ([KA-35](https://github.com/kailash-os/kailash-os/issues/35)); the claim
@@ -90,23 +91,23 @@ records the chapter-by-chapter evidence matrix
 ## Governance
 
 Kailash ships offensive AI-security tooling for **authorised security work
-only** — red-team engagements with written authorisation, academic research,
-and defender validation of one's own systems. Users stay responsible for the
-law in their jurisdiction (in Australia: Cyber Security Act 2024 (Cth);
-Criminal Code Act 1995 (Cth), Div 474).
+only**. The use cases: red-team engagements with written authorisation,
+academic research, and defender validation of one's own systems. Users stay
+responsible for the law in their jurisdiction. In Australia the named
+provisions: Cyber Security Act 2024 (Cth) and the Criminal Code Act 1995
+(Cth), Div 474.
 
 Safety is part of the OS rather than documentation beside it. `KAILASH_LAB_MODE`
-defaults off. The OS double-gates active-exploit tooling behind explicit host
-and shell opt-in: the host key `kailash.labMode = true` plus the shell key
+defaults off. The OS double-gates active-exploit tooling behind explicit opt-in.
+The host key: `kailash.labMode = true`. The shell key:
 `KAILASH_LAB_MODE=1` per invocation. No service auto-starts. sops-nix protects
 the secrets, and the system reads them at runtime.
 
 ## Roadmap
 
 The first release train ran: **[2026.01-alpha.1](https://github.com/kailash-os/kailash-os/releases/tag/2026.01-alpha.1)**
-published on 13 October 2026. The tag carries the full four-layer catalogue on
-a pinned NixOS base; the generated [Tools page](tools.html) states the census
-at each pin. Every release artefact carries SLSA provenance and an SBOM
+published on 13 October 2026. The tag carries the full four-layer catalogue on a pinned NixOS base.
+The generated [Tools page](tools.html) states the census at each pin. Every release artefact carries SLSA provenance and an SBOM
 attestation. The docs estate is live: the
 [Kailash OS Guide](https://docs.kailash.tools) and the
 [Kailash OS Cookbook](https://book.kailash.tools).
@@ -123,22 +124,24 @@ canon map.
 
 The docs estate is three sites:
 
-- [kailash.site](https://kailash.site) — project home, paper, and roadmap (this site)
-- [docs.kailash.tools](https://docs.kailash.tools) — the user and administrator guide, with a man-style reference page for every tool in the catalogue
-- [book.kailash.tools](https://book.kailash.tools) — the cookbook: task-oriented recipes in the Problem → Solution → Discussion → See-also format
+- [kailash.site](https://kailash.site) — project home, paper, and roadmap (this site).
+- [docs.kailash.tools](https://docs.kailash.tools) — the user and administrator guide.
+  It carries a man-style reference page for every tool in the catalogue.
+- [book.kailash.tools](https://book.kailash.tools) — the cookbook: task-oriented
+  recipes. The format: Problem → Solution → Discussion → See-also.
 
 The guide explains what a tool is; the cookbook shows how to use it.
 
 ## Paper
 
 The paper *"Kailash OS — An Operating System for Building and Securing AI"*
-records the design. It carries the taxonomy derivation from MITRE ATLAS and
-the OWASP standards, the manifest-driven architecture, the release
+records the design. It carries the taxonomy derivation from MITRE ATLAS and the OWASP
+standards. It states the manifest-driven architecture, the release
 engineering of a reproducible OS, and the explicit scope exclusions.
 
-**Read the current revision: [kailash-paper.pdf](kailash-paper.pdf)** (Revision 1.5, 5 November 2026
-— updated as the implementation progresses; the live copy reflects the latest
-revision).
+**Read the current revision (PDF):** [the rendered paper](kailash-paper.pdf)
+(Revision 1.5, 5 November 2026). The paper updates as the implementation
+progresses; the live copy reflects the latest revision.
 
 The implementation specification carries the phase gates, the packaging
 shapes, the manifest schema, and the verification bindings. It is
@@ -149,7 +152,7 @@ in the [project repository](https://github.com/kailash-os/kailash-os).
 
 Kailash is open source under **BSD-3-Clause**. Bundled tools keep their
 upstream licences. The packaging harness, the taxonomy, and the CLI accept
-contributors: add a tool via a manifest entry, not via hand-edited module
+contributors. Add a tool via a manifest entry, not via hand-edited module
 files. CI validates, builds, and tests every change. Sign every commit. Open
 an issue on the
 [roadmap board](https://github.com/orgs/kailash-os/projects/1), or pick up a
