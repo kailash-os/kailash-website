@@ -55,13 +55,11 @@ The overlay's first week shows the whole loop: the
 [manifest gate](https://github.com/kailash-os/kailash-packages/pull/6) and the
 [flake harness](https://github.com/kailash-os/kailash-packages/pull/5):
 
-```text
-1. contract test (RED)   manifest-wellformed FAIL: categories.yaml missing (rc=1)
-2. data lands            categories.yaml v1 — CLASSIC census transcribed (9 cats, 141 slots exact)
-3. reconcile guard       layer totals checked against §3.6 with data-packs excluded (141/59/46/91)
-4. GREEN                 manifest-wellformed OK rc=0 — same gate, stricter input
-5. hosted proof          flake-check matrix green on github actions (both systems)
-```
+1. contract test (RED) — manifest-wellformed FAIL: categories.yaml missing (rc=1).
+2. data lands — categories.yaml v1 — CLASSIC census transcribed (9 cats, 141 slots exact).
+3. reconcile guard — layer totals checked against the [full category table (spec section 2.6)](https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#26-the-full-category-table-post-purge-census) with data-packs excluded (141/59/46/91).
+4. GREEN — manifest-wellformed OK rc=0 — same gate, stricter input.
+5. hosted proof — flake-check matrix green on github actions (both systems).
 
 The authoritative-surface clause earned two hosted-runner catches, exactly as
 predicted:

@@ -22,6 +22,7 @@
 
 import argparse
 import os
+import re
 import sys
 import urllib.request
 
@@ -42,6 +43,38 @@ DESC_LIMIT = 140  # truncate long descriptions at a word boundary
 # Layer presentation, derived from category ids at render time; layer values
 # never leave this vocabulary.
 LAYER_LETTER = {"CLASSIC": "c", "ATTACK": "a", "OPS": "o", "DEFENCE": "d"}
+
+# Spec-anchor surface. The tool manifest (kailash-packages) quotes spec
+# sections by number in category purpose/notes text and tool descriptions, and
+# the generator's own glossary prose cites the spec too. Several cited numbers
+# predate the spec's chapter renumbering; this map retargets every known
+# citation token to the live spec section that holds the claim and renders it
+# as an inline, anchored GitHub link. Exact-token matches only. Unknown tokens
+# pass through bare and surface in main()'s census warning.
+SPEC_BASE = "https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md"
+LINK_REFS = {
+    "§3.2": "[spec section 2.2](%s#22-layer-classic--software-only-10-categories-141-tool-slots--the-opt-in-c-7-sdr-pack)" % SPEC_BASE,
+    "§3.7": "[spec section 2.7](%s#27-deliberate-exclusions)" % SPEC_BASE,
+    "§4.1": "[spec section 1.2](%s#12-scope)" % SPEC_BASE,
+    "§6.5": "[spec section 5.5](%s#55-the-pairing-thesis-why-a-7-ships-attack-tools-whose-targets-ship-in-ops)" % SPEC_BASE,
+}
+
+
+def link_spec_refs(text):
+    """Render each known spec citation token as an inline, anchored GitHub link.
+
+    Exact-token matches only, applied to manifest-sourced prose (category
+    purpose/notes, tool descriptions). Unknown tokens stay bare."""
+    for from_, to in LINK_REFS.items():
+        text = text.replace(from_, to)
+    return text
+
+
+def uncovered_refs(text):
+    """Spec-section tokens that sit outside a link label (they still render as
+    a bare cite; main() warns on whatever this returns)."""
+    stripped = re.sub(r"\[[^\]]*\]\([^)]*\)", "", text)
+    return re.findall(r"§[0-9]+(?:\.[0-9]+)?", stripped)
 
 
 def fetch_manifest(url):
@@ -123,7 +156,7 @@ def tool_row(tool):
         md_cell(tool.get("license") or "—"),
         packaging_cell(tool),
         safety_cell(tool),
-        md_cell(truncate(tool.get("description") or "")),
+        link_spec_refs(md_cell(truncate(tool.get("description") or ""))),
     ]
     return "| " + " | ".join(cells) + " |"
 
@@ -174,7 +207,7 @@ def category_section(cat, tools):
     lines = [h2, ""]
     purpose = cat.get("purpose")
     if purpose:
-        lines.append("**Purpose:** %s" % md_cell(purpose))
+        lines.append("**Purpose:** %s" % link_spec_refs(md_cell(purpose)))
         lines.append("")
     coverage = cat.get("coverage")
     if coverage:
@@ -186,7 +219,7 @@ def category_section(cat, tools):
             "**Opt-in data-pack.** This category ships as the opt-in data-pack `%s`. "
             "Its tools stay absent from default profiles and ISOs by design. The "
             "module stub exists. It stays off on every default surface. "
-            "Manifest note: %s" % (md_cell(pack_ref), md_cell(cat.get("notes", "")))
+            "Manifest note: %s" % (md_cell(pack_ref), link_spec_refs(md_cell(cat.get("notes", ""))))
         )
         lines.append("")
     lines.append(tool_table(tools))
@@ -258,7 +291,8 @@ def field_glossary(tools):
         ("`atlas_tactics`", "%d/%d" % (in_counts["atlas_tactics"], total),
          "≥1 MITRE ATLAS tactic id (`AML.T…`, 2026.05 matrix) — ATTACK rows only."),
         ("`owasp_llm`", "%d/%d" % (in_counts["owasp_llm"], total),
-         "Dual-epoch OWASP LLM Top 10 map `{2026: […], v2: […]}` — ATTACK rows only. The epochs stay separate and never mix (§2.4)."),
+         "Dual-epoch OWASP LLM Top 10 map `{2026: […], v2: […]}` — ATTACK rows only. The epochs stay separate and never mix "
+         "([spec section 4.2](https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#42-the-tool-manifest--the-single-source-of-truth))."),
     ]
 
     lines = [
@@ -403,8 +437,9 @@ INTRO_PARAGRAPHS = [
     "LLM, agentic, and MCP security. Every tool lands in exactly one primary "
     "category. A dual-use tool carries `secondary_categories` cross-refs. "
     "Duplicate rows never render.",
-    # Exclusions — §3.7.
-    "The no-resurrection guard (spec section 3.7) holds. The distribution "
+    # Exclusions — spec section 2.7 (deliberate exclusions).
+    "The no-resurrection guard "
+    "([spec section 2.7](%s#27-deliberate-exclusions)) holds. The distribution " % SPEC_BASE +
     "excludes "
     "hardware/RF/wifi/bluetooth tooling (one opt-in exception: the c-07 SDR "
     "data-pack). It also excludes paid-licence tools, cloud-only SaaS, "
@@ -413,8 +448,9 @@ INTRO_PARAGRAPHS = [
     "network-arsenal territory. It is not the four pillars.",
     # The census.
     "The census holds %d taxonomy rows: %d categories + %d opt-in data-pack "
-    "(%s). Tool rows: %d — %s. The spec census (section 3.6) projected ~337 primary "
-    "slots. The rows "
+    "(%s). Tool rows: %d — %s. The spec census "
+    "([section 2.6](https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#26-the-full-category-table-post-purge-census)) "
+    "records 270 primary slots. The rows "
     "fill %d of them. Each section heading shows its open planned slots.",
     # The generation statement.
     "Generated — never hand-maintained. `python3 tools/generate-tools-page.py` "
@@ -669,6 +705,25 @@ def self_test():
     assert "≥1 MITRE ATLAS tactic id" in text
     assert "2026.05 matrix" in text
 
+    # --- spec citation links: exact-token map, plan → spec renumbering ---
+    base = "https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md"
+    assert link_spec_refs("no RF (§3.7).") == (
+        "no RF ([spec section 2.7](%s#27-deliberate-exclusions))." % base)
+    assert link_spec_refs("kept per the §3.2 ethernet rule.") == (
+        "kept per the [spec section 2.2](%s#22-layer-classic--software-only-10-categories-141-tool-slots--the-opt-in-c-7-sdr-pack) ethernet rule." % base)
+    assert link_spec_refs("(§6.5 pairing thesis)") == (
+        "([spec section 5.5](%s#55-the-pairing-thesis-why-a-7-ships-attack-tools-whose-targets-ship-in-ops) pairing thesis)" % base)
+    assert link_spec_refs("concession (§4.1);") == (
+        "concession ([spec section 1.2](%s#12-scope));" % base)
+    assert link_spec_refs("unmapped (§9.9) stays bare") == "unmapped (§9.9) stays bare"
+    assert uncovered_refs("bare §3.7 stays; [one](https://x#27-deliberate-exclusions) linked") == ["§3.7"]
+    # the generator's own glossary + methodology cites render with live anchors
+    assert "[spec section 4.2](%s#42-the-tool-manifest--the-single-source-of-truth)" % base in text
+    assert "spec section 2.7](%s#27-deliberate-exclusions)" % base in text
+    assert "[section 2.6](%s#26-the-full-category-table-post-purge-census)" % base in text
+    # no spec-section token renders outside a link label anywhere on the page
+    assert uncovered_refs(text) == [], uncovered_refs(text)
+
     # --- per-layer summary ---
     assert "## Per-layer summary" in text
     assert "| **CLASSIC** | 2 (C-1…C-7" in text
@@ -714,6 +769,12 @@ def main(argv=None):
         return 1
 
     text = render_page(categories, tools)
+    strays = uncovered_refs(text)
+    if strays:
+        sys.stderr.write(
+            "warning: spec citations still bare on the page: %s — "
+            "add them to LINK_REFS with their live section anchors\n"
+            % ", ".join(sorted(set(strays))))
     with open(args.out, "w", encoding="utf-8") as fh:
         fh.write(text)
 
