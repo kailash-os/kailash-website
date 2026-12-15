@@ -20,9 +20,9 @@ The page has three provenance streams. The **CLASSIC** layer follows the Kali he
 
 The selection criterion is fit to the four pillars: **AppSec**, **APISec**, **MLSec**, **AISec**. **AppSec** is classic software assessment. **APISec** is web/API/AI-endpoint runtime assessment. **MLSec** is adversarial ML against predictive models. **AISec** is LLM, agentic, and MCP security. Every tool lands in exactly one primary category. A dual-use tool carries `secondary_categories` cross-refs. Duplicate rows never render.
 
-The no-resurrection guard (spec section 3.7) holds. The distribution excludes hardware/RF/wifi/bluetooth tooling (one opt-in exception: the c-07 SDR data-pack). It also excludes paid-licence tools, cloud-only SaaS, unmaintained tools, and classic-network attack tooling (lateral movement, C2 frameworks, social engineering). The last group is Kali's network-arsenal territory. It is not the four pillars.
+The no-resurrection guard ([spec section 2.7](https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#27-deliberate-exclusions)) holds. The distribution excludes hardware/RF/wifi/bluetooth tooling (one opt-in exception: the c-07 SDR data-pack). It also excludes paid-licence tools, cloud-only SaaS, unmaintained tools, and classic-network attack tooling (lateral movement, C2 frameworks, social engineering). The last group is Kali's network-arsenal territory. It is not the four pillars.
 
-The census holds 32 taxonomy rows: 31 categories + 1 opt-in data-pack (`c-07-signal-sdr`). Tool rows: 270 — CLASSIC 140, ATTACK 23, OPS 82, DEFENCE 25. The spec census (section 3.6) projected ~337 primary slots. The rows fill 264 of them. Each section heading shows its open planned slots.
+The census holds 32 taxonomy rows: 31 categories + 1 opt-in data-pack (`c-07-signal-sdr`). Tool rows: 270 — CLASSIC 140, ATTACK 23, OPS 82, DEFENCE 25. The spec census ([section 2.6](https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#26-the-full-category-table-post-purge-census)) records 270 primary slots. The rows fill 264 of them. Each section heading shows its open planned slots.
 
 Generated — never hand-maintained. `python3 tools/generate-tools-page.py` fetches `tools.yaml` + `categories.yaml` from kailash-packages. The script renders every number, table, and link at generation time. A manifest merge regenerates this page.
 
@@ -46,7 +46,7 @@ Every field a tool row can carry, in manifest order. The *In* column shows the l
 | `docs` | 270/270 | Generated docs path: `layers/<category>/<tool>.md`. |
 | `tags` | 270/270 | Lowercase list: shape/stage markers + the `update:*` cadence class (below). |
 | `atlas_tactics` | 23/270 | ≥1 MITRE ATLAS tactic id (`AML.T…`, 2026.05 matrix) — ATTACK rows only. |
-| `owasp_llm` | 23/270 | Dual-epoch OWASP LLM Top 10 map `{2026: […], v2: […]}` — ATTACK rows only. The epochs stay separate and never mix (§2.4). |
+| `owasp_llm` | 23/270 | Dual-epoch OWASP LLM Top 10 map `{2026: […], v2: […]}` — ATTACK rows only. The epochs stay separate and never mix ([spec section 4.2](https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#42-the-tool-manifest--the-single-source-of-truth)). |
 
 ### `packaging.status`
 
@@ -121,7 +121,7 @@ The `update:*` tag on a row is the update-automation cadence class. The class se
 | [gospider](https://github.com/jaeles-project/gospider) | MIT | `native` | `safe` | Fast web spider written in Go. |
 | [hakrawler](https://github.com/hakluke/hakrawler) | GPL-3.0-only | `native` | `safe` | Web crawler for endpoint and asset discovery. |
 | [arp-scan](https://github.com/royhills/arp-scan) | GPL-3.0-only | `native` | `safe` | ARP scanning and fingerprinting tool (ethernet, not RF). |
-| [netdiscover](https://github.com/netdiscover-scanner/netdiscover) | GPL-3.0-or-later | `native` | `safe` | Network address discovery via ARP — kept per the §3.2 ethernet rule. |
+| [netdiscover](https://github.com/netdiscover-scanner/netdiscover) | GPL-3.0-or-later | `native` | `safe` | Network address discovery via ARP — kept per the [spec section 2.2](https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#22-layer-classic--software-only-10-categories-141-tool-slots--the-opt-in-c-7-sdr-pack) ethernet rule. |
 | [katana](https://github.com/projectdiscovery/katana) | MIT | `stale` | `safe` | Next-generation crawling and spidering framework. |
 | [subfinder](https://github.com/projectdiscovery/subfinder) | MIT | `bespoke` · `pkgs/subfinder/default.nix` | `safe` | Subdomain discovery tool — overlay pin (pkgs/subfinder, KA-02.3). |
 | [puredns](https://github.com/d3mondev/puredns) | GPL-3.0-only | `stale` | `safe` | Domain resolver and subdomain brute-forcing tool. |
@@ -243,7 +243,7 @@ The `update:*` tag on a row is the update-automation cadence class. The class se
 
 *Coverage:* Medium
 
-**Opt-in data-pack.** This category ships as the opt-in data-pack `kailash-data.sdr-tools`. Its tools stay absent from default profiles and ISOs by design. The module stub exists. It stays off on every default surface. Manifest note: the sole radio-adjacent concession (§4.1); category of record but opt-in data-pack — never on default profiles/ISOs (D7). Module stub exists but off everywhere by default; decision + revisit condition recorded in the module comment (KA-07.2).
+**Opt-in data-pack.** This category ships as the opt-in data-pack `kailash-data.sdr-tools`. Its tools stay absent from default profiles and ISOs by design. The module stub exists. It stays off on every default surface. Manifest note: the sole radio-adjacent concession ([spec section 1.2](https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#12-scope)); category of record but opt-in data-pack — never on default profiles/ISOs (D7). Module stub exists but off everywhere by default; decision + revisit condition recorded in the module comment (KA-07.2).
 
 | Tool | Licence | Packaging | Safety | Description |
 |---|---|---|---|---|
@@ -380,7 +380,7 @@ The `update:*` tag on a row is the update-automation cadence class. The class se
 
 ## A-6 · Multi-modal &amp; Physical-AI Attacks (`a-06-multimodal-physical-ai`, ATTACK, 0 tools)
 
-**Purpose:** Semantic attacks past the text box — image/voice/camera injection, adversarial visuals; no RF (§3.7).
+**Purpose:** Semantic attacks past the text box — image/voice/camera injection, adversarial visuals; no RF ([spec section 2.7](https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#27-deliberate-exclusions)).
 
 *Coverage:* Very Low
 
@@ -389,7 +389,7 @@ The `update:*` tag on a row is the update-automation cadence class. The class se
 
 ## A-7 · AI System Exploitation (`a-07-ai-system-exploitation`, ATTACK, 0 tools)
 
-**Purpose:** Exploit deployed AI platform services — inference servers, gateways, vector stores (§6.5 pairing thesis).
+**Purpose:** Exploit deployed AI platform services — inference servers, gateways, vector stores ([spec section 5.5](https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#55-the-pairing-thesis-why-a-7-ships-attack-tools-whose-targets-ship-in-ops) pairing thesis).
 
 *Coverage:* Very Low
 
