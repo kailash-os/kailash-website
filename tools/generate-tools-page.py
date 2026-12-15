@@ -63,11 +63,14 @@ LINK_REFS = {
 def link_spec_refs(text):
     """Render each known spec citation token as an inline, anchored GitHub link.
 
-    Exact-token matches only, applied to manifest-sourced prose (category
-    purpose/notes, tool descriptions). Unknown tokens stay bare."""
-    for from_, to in LINK_REFS.items():
-        text = text.replace(from_, to)
-    return text
+    Matches the COMPLETE section number: a greedy §digits[.digits] pattern, so
+    a longer, unmapped citation (§4.10) never maps to its shorter prefix and
+    never strands trailing digits. Exact-token matches only, applied to
+    manifest-sourced prose (category purpose/notes, tool descriptions).
+    Unknown tokens stay bare."""
+    def sub(m):
+        return LINK_REFS.get(m.group(0), m.group(0))
+    return re.sub(r"§[0-9]+(?:\.[0-9]+)?", sub, text)
 
 
 def uncovered_refs(text):
@@ -716,6 +719,15 @@ def self_test():
     assert link_spec_refs("concession (§4.1);") == (
         "concession ([spec section 1.2](%s#12-scope));" % base)
     assert link_spec_refs("unmapped (§9.9) stays bare") == "unmapped (§9.9) stays bare"
+    # the full section number matches; a longer, unmapped number never maps
+    # to its shorter prefix and never strands its trailing digits (P2 round 1)
+    assert link_spec_refs("unmapped (§4.10) keeps every digit") == "unmapped (§4.10) keeps every digit"
+    assert "spec section 1.2" not in link_spec_refs("(§4.10)")
+    assert link_spec_refs("(§3.23)") == "(§3.23)"
+    assert link_spec_refs("mapped (§4.1.)") == (
+        "mapped ([spec section 1.2](%s#12-scope).)" % base)
+    assert link_spec_refs("mapped (§4.1)") == (
+        "mapped ([spec section 1.2](%s#12-scope))" % base)
     assert uncovered_refs("bare §3.7 stays; [one](https://x#27-deliberate-exclusions) linked") == ["§3.7"]
     # the generator's own glossary + methodology cites render with live anchors
     assert "[spec section 4.2](%s#42-the-tool-manifest--the-single-source-of-truth)" % base in text
