@@ -230,7 +230,7 @@ def field_glossary(tools):
         ("`id`", "%d/%d" % (in_counts["id"], total),
          "Unique slug — the row's key on every generated surface (menu, CLI, modules, docs, derivations)."),
         ("`layer`", "%d/%d" % (in_counts["layer"], total),
-         "`CLASSIC` · `ATTACK` · `DEFENCE` · `OPS` (the platform layer, formerly BUILD — [kailash-os#121](https://github.com/kailash-os/kailash-os/issues/121)). All four ride a CORE substrate with no tool categories."),
+         "`CLASSIC` · `ATTACK` · `DEFENCE` · `OPS` (the platform layer, formerly BUILD — [kailash-os#121](https://github.com/kailash-os/kailash-os/issues/121)). All four sit on a CORE substrate with no tool categories."),
         ("`category`", "%d/%d" % (in_counts["category"], total),
          "Primary category id — exactly one per row (the one-tool-one-primary invariant). The id orders the 31 sections on this page."),
         ("`secondary_categories`", "%d/%d" % (in_counts["secondary_categories"], total),
@@ -404,7 +404,8 @@ INTRO_PARAGRAPHS = [
     "category. A dual-use tool carries `secondary_categories` cross-refs. "
     "Duplicate rows never render.",
     # Exclusions — §3.7.
-    "The §3.7 no-resurrection guard holds. The distribution excludes "
+    "The no-resurrection guard (spec section 3.7) holds. The distribution "
+    "excludes "
     "hardware/RF/wifi/bluetooth tooling (one opt-in exception: the c-07 SDR "
     "data-pack). It also excludes paid-licence tools, cloud-only SaaS, "
     "unmaintained tools, and classic-network attack tooling (lateral "
@@ -412,7 +413,8 @@ INTRO_PARAGRAPHS = [
     "network-arsenal territory. It is not the four pillars.",
     # The census.
     "The census holds %d taxonomy rows: %d categories + %d opt-in data-pack "
-    "(%s). Tool rows: %d — %s. The §3.6 census projected ~337 primary slots. The rows "
+    "(%s). Tool rows: %d — %s. The spec census (section 3.6) projected ~337 primary "
+    "slots. The rows "
     "fill %d of them. Each section heading shows its open planned slots.",
     # The generation statement.
     "Generated — never hand-maintained. `python3 tools/generate-tools-page.py` "
