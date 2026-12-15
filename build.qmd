@@ -34,10 +34,11 @@ record.
 ## Verification standard
 
 Every build item uses a hypothesis-first test-driven loop (the
-[engineering standard](https://github.com/kailash-os/kailash-os/issues/51),
-scope clauses and hosted-runner authority in
-[#119](https://github.com/kailash-os/kailash-os/issues/119), encoded in both
-repos' [CONTRIBUTING](https://github.com/kailash-os/kailash-os/blob/master/CONTRIBUTING.md)):
+[engineering standard](https://github.com/kailash-os/kailash-os/issues/51)).
+The scope clauses and the hosted-runner authority sit in
+[#119](https://github.com/kailash-os/kailash-os/issues/119). Both repos
+encode the loop in their
+[CONTRIBUTING](https://github.com/kailash-os/kailash-os/blob/master/CONTRIBUTING.md):
 
 1. **Spec** — the issue's plan-ref and acceptance line are the design source. The [canon register](https://github.com/kailash-os/kailash-os/issues/61) maps each item to its plan sections.
 2. **RED** — write the failing test first, and commit it watched-failing. The validator freezes the manifest contract *before* the data lands: schema, invariants, reconcile counts.
@@ -75,7 +76,7 @@ The gate that gates the manifest also gates itself.
 
 ## What ships when
 
-Delivery runs in wave lanes — the repo milestones **Wave 0 … Wave 8** —
+Delivery runs on the repository's milestone set (**Wave 0 … Wave 8**),
 mirrored on the [kailash Roadmap board](https://github.com/orgs/kailash-os/projects/1).
 The *Sprint queue* view is the open 2026.01 train front. Each roadmap item
 decomposes into roughly one-hour children. Each child is one PR. The parent

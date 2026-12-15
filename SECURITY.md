@@ -81,11 +81,11 @@ for non-sensitive questions. Security reports follow the channels above.
 
 **Post-quantum certificate — preferred** (RFC 9980 v6: ML-DSA-65+Ed25519 signing · ML-KEM-768+X25519 encryption subkey).
 
-- Fingerprint: `4782E4E6B734FCA0D5DA7EB134089DA2AA306113C755E8290C626905BA1E153E`
-- Fetch, verify, then encrypt (the fingerprint comparison after download is
-  mandatory: keyserver lookups by email are not authenticated, and
-  keys.openpgp.org cannot serve v6 certificates by fingerprint URL at
-  all — its by-fingerprint endpoint accepts 40-hex v4 fingerprints only):
+- Fingerprint: `4782E4E6B734FCA0D5DA7EB134089DA2AA306113C755E8290C626905BA1E153E`.
+- Fetch, verify, then encrypt. The fingerprint comparison after download is
+  mandatory. Keyserver lookups by email are not authenticated. keys.openpgp.org
+  cannot serve v6 certificates by fingerprint URL: its by-fingerprint endpoint
+  accepts 40-hex v4 fingerprints only. Then encrypt:
 
   ```
   curl -fsSL https://keys.openpgp.org/vks/v1/by-email/shain.singh@owasp.org -o shain-singh-pq.asc
